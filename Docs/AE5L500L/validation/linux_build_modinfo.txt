@@ -1,0 +1,8 @@
+modident=AE5L500L.MeRpMoD.Flash.Testing.6ae0e0ad.23.11.26.21.02
+modident_address=0xdae88
+calid=AE5L500L
+ecuid=9D9B2CA631
+author=Merp
+build=Testing
+info=Speed Density load calculation with MAF blending__Launch control and flat foot shifting (static or gear based calculation)__CEL Flash (FBKC, EGT from Front O2 resistance, Coolant Temp)__
+patch_file=/home/ian/Documents/GitHub/MerpMod/build_linux/AE5L500L_Flash/patchout/AE5L500L.MeRpMoD.Flash.Testing.6ae0e0ad.23.11.26.21.02.patch

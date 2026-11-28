@@ -574,6 +574,22 @@ DEFNEW3D("Knock Correction Retard Table 2",KnockCorrectionRetardTable2i);
 #endif
 
 
+#if defined(DIAGNOSTIC_LOGGING) && DIAGNOSTIC_LOGGING
+// Experimental OEM diagnostic channels. These become logger definitions only
+// when explicitly enabled; they are not tuning knobs and must not be edited
+// blindly. See Docs/AE5L500L/OEM_CODEBASE.md for evidence and caveats.
+DEFINERAM("DIAG Fuel Status Byte",pDiagFuelStatus,"uint8","E");
+DEFINERAM("DIAG A/F Fault Flag",pDiagAfFault,"uint8","E");
+DEFINERAM("DIAG A/F Fault Source",pDiagAfFaultSource,"uint8","E");
+DEFINERAM("DIAG CL/OL Delay Counter",pDiagClOlCounter,"uint16","E");
+DEFINERAM("DIAG CL/OL Delay Value",pDiagClOlDelay,"uint16","E");
+DEFINERAM("DIAG CL/OL Delay Threshold",pDiagClOlThreshold,"uint16","E");
+DEFINERAM("DIAG CL/OL Delay In Progress",pDiagClOlInProgress,"uint8","E");
+DEFINERAM("DIAG POLF Internal Active Flag",pDiagPolfActive,"uint8","E");
+DEFINERAM("DIAG Pre-Substitution A/F Result",pDiagAf1ResPreSub,"float","E");
+DEFINERAM("DIAG A/F Sensor Current",pDiagAfCurrent,"float","E");
+#endif
+
 const long endofdeffile __attribute__ ((section ("DefinitionDataEnd"),aligned(4))) = 0x00090009;
 const long endofdeffile1 __attribute__ ((section ("DefinitionDataEnd"),aligned(4))) = 0x00090009;
 const long endofdeffile2 __attribute__ ((section ("DefinitionDataEnd"),aligned(4))) = 0x00090009;

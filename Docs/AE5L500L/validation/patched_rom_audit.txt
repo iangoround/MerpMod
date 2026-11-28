@@ -1,0 +1,69 @@
+=== AE5L500L MerpMod target sanity check ===
+ROM: /home/ian/Documents/GitHub/SD-Flash/roms/AE5L500L.bin (1048576 bytes)
+SHA256: 4fe88a9ccef166127b7741dffa583cac015ed8a604f3d71d436a5c35abe8ef82
+
+--- ROM identity ---
+CALID @0x2004 : AE5L500L  [OK]
+ECUID @0xD97EC: 8A12584007  [OK]
+
+--- hook slot baselines (OEM literal pools) ---
+hMafCalc                 @0x004A88 expect 0x000BE830 (sPull2DFloat      ) found 0x000BE830  [OK]
+hMemoryReset             @0x00FCE8 expect 0x00010290 (sMemoryReset      ) found 0x00010290  [OK]
+hMemoryResetLimit        @0x011CE8 expect 0xFFFFBF9F (pMemoryResetLimit ) found 0xFFFFBF9F  [OK]
+hTableTargetBoost        @0x013AEC expect 0x000AA9B0 (tTargetBoost      ) found 0x000AA9B0  [OK]
+hPullTargetBoost         @0x013AF0 expect 0x000BE8E4 (sPull3DFloat      ) found 0x000BE8E4  [OK]
+sWgdc0                   @0x013D58 = 0x2F862F96  (info; data slot, not a hook (informational))
+hTableWgdcInitial        @0x013FD0 expect 0x000AA994 (tWgdcInitial      ) found 0x000AA994  [OK]
+hPullWgdc                @0x013FD4 expect 0x000BE8E4 (sPull3DFloat      ) found 0x000BE8E4  [OK]
+hTableWgdcMax            @0x013FF0 expect 0x000AA978 (tWgdcMax          ) found 0x000AA978  [OK]
+hInjectorScaling         @0x03038C expect 0x000CBE08 (dInjectorScaling  ) found 0x000CBE08  [OK]
+sPolf                    @0x036048 = 0x2FC62FE6  (info; code entry, not a hook (informational))
+hTablePolfKcaAlt         @0x036298 expect 0x000AD634 (tPolfKcaAlt       ) found 0x000AD634  [OK]
+hTablePolfKcaBLo         @0x0362B0 expect 0x000AD688 (tPolfKcaBLo       ) found 0x000AD688  [OK]
+hTablePolfKcaBHi         @0x0362B4 expect 0x000AD6A4 (tPolfKcaBHi       ) found 0x000AD6A4  [OK]
+sRevLimStart             @0x03B644 = 0x2FD62FE6  (info; code entry, not a hook (informational))
+hTableBaseTiming         @0x040334 expect 0x000AE2DC (tBaseTiming       ) found 0x000AE2DC  [OK]
+hPull3DTiming            @0x040338 expect 0x000BE8E4 (sPull3DFloat      ) found 0x000BE8E4  [OK]
+hWgdc                    @0x04A574 expect 0x0001383C (sWgdc             ) found 0x0001383C  [OK]
+hRevLimDelete            @0x04ACB8 expect 0x0003B644 (sRevLimStart      ) found 0x0003B644  [OK]
+hPolf                    @0x04ACDC expect 0x00036048 (sPolf             ) found 0x00036048  [OK]
+hBaseTiming              @0x04AD9C expect 0x00040026 (sBaseTiming       ) found 0x00040026  [OK]
+sCelTrigger              @0x07FD9A = 0x4F22D252  (info; code entry, not a hook (informational))
+hCelSignal               @0x07FF04 expect 0xFFFFA384 (pCelSignalOem     ) found 0xFFFFA384  [OK]
+
+--- ROM / RAM hole ---
+ROM hole @0x0DAE88: 121464 (0x1DA78) consecutive 0xFF bytes
+RAM hole: 0xFFFFB720..0xFFFFBF70 (Ghidra gap 0xFFFFB719..0xFFFFBF90)
+
+--- target header cross-checks ---
+dCalId                 expect 0x00002004 target=0x00002004 generated=0x00002004 [OK]
+dEcuId                 expect 0x000D97EC target=0x000D97EC generated=0x000D97EC [OK]
+dRomHoleStart          expect 0x000DAE88 target=0x000DAE88 generated=0x000DAE88 [OK]
+pRamHoleStart          expect 0xFFFFB720 target=0xFFFFB720 generated=0xFFFFB720 [OK]
+pRamHoleEnd            expect 0xFFFFBF70 target=0xFFFFBF70 generated=0xFFFFBF70 [OK]
+pEngineSpeed           expect 0xFFFF6620 target=0xFFFF6620 generated=0xFFFF6620 [OK]
+sPull2DFloat           expect 0x000BE830 target=0x000BE830 generated=0x000BE830 [OK]
+sPull3DFloat           expect 0x000BE8E4 target=0x000BE8E4 generated=0x000BE8E4 [OK]
+sMafCalc               expect 0x00004A2C target=0x00004A2C generated=0x00004A2C [OK]
+sWgdc                  expect 0x0001383C target=0x0001383C generated=0x0001383C [OK]
+sBaseTiming            expect 0x00040026 target=0x00040026 generated=0x00040026 [OK]
+sMemoryReset           expect 0x00010290 target=0x00010290 generated=0x00010290 [OK]
+sPolf                  expect 0x00036048 target=0x00036048 generated=0x00036048 [OK]
+CEL OEM byte: 0xFFFFA384; CelSignal struct offset = +0x68 -> 0xFFFFB788 (UNSAFE on this ROM)
+
+--- literal pools referencing engine speed ---
+pEngineSpeed 0xFFFF6620: 233 literal occurrences (first: 0x120D8, 0x12320, 0x12584, 0x1281C, 0x12B9C, 0x13AD8, 0x13CD0, 0x13F88)
+RPM delta 0xFFFF6648: 1 literal occurrences (first: 0x39C34)
+
+--- patched ROM CEL pointer audit ---
+AE5L500L.bin: hCelSignal=0xFFFFA384 [stock/safe] 
+AE5L500L.MeRpMoD.Flash.Testing..SD.Mode.MSveBlend.bin: hCelSignal=0xFFFFA384 [stock/safe] 
+AE5L500L.MeRpMoD.Flash.Testing..SD.Mode.MSveBlend.Scaledfor565cc.bin: hCelSignal=0xFFFFA384 [stock/safe] 
+AE5L500L.MeRpMoD.Flash.Testing..SD.Mode.VEfromNovDrives.bin: hCelSignal=0xFFFFA384 [stock/safe] 
+AE5L500L.P0132-monitor-threshold-test.bin: hCelSignal=0xFFFFA384 [stock/safe] 
+AE5L500L.MeRpMoD.Flash.Testing..NoCelHook.SD.Mode.VEfromMAF.bin: hCelSignal=0xFFFFA384 [stock/safe] 
+AE5L500L.MeRpMoD.Flash.Testing..SD.Mode.CELpair.bin: hCelSignal=0xFFFFB800 [REVIEW (non-stock target, unvalidated on vehicle)] not one of the known-bad values, but no vehicle test is documented
+AE5L500L.MeRpMoD.Flash.Testing..SD.Mode.CELscratch_A.bin: hCelSignal=0xFFFFB800 [REVIEW (non-stock target, unvalidated on vehicle)] not one of the known-bad values, but no vehicle test is documented
+AE5L500L.MeRpMoD.Flash.Testing..SD.Mode.CELscratch_B.bin: hCelSignal=0xFFFFB900 [REVIEW (non-stock target, unvalidated on vehicle)] not one of the known-bad values, but no vehicle test is documented
+
+RESULT: FAIL (3 issue(s))

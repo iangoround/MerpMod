@@ -33,6 +33,7 @@
 		.long HudiHandler
 
 		.section 	RSTHandler,"ax"
+		.global _ResetHandler
 _ResetHandler:
 				mov.l	Stack,r15
 				mov.l	@r15,r15

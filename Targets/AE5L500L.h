@@ -199,3 +199,21 @@
 #define pMemoryResetLimit (0xFFFFBF9F)
 #define hMemoryResetLimit (0x00011CE8)
 
+/////////////////////
+// Experimental diagnostic RAM channels (AE5L500L)
+// Enabled with DIAGNOSTIC_LOGGING=1 in AE5L500LConfig.h. These are OEM
+// addresses recovered from the Ghidra map; several are not yet validated
+// over SSM (direct RAM A8 reads returned no data on this ECU - see docs).
+/////////////////////
+
+#define pDiagFuelStatus ((unsigned char*)0xFFFF5C44)
+#define pDiagAfFault ((unsigned char*)0xFFFF65F2)
+#define pDiagAfFaultSource ((unsigned char*)0xFFFF415C)
+#define pDiagClOlCounter ((unsigned short*)0xFFFF79BC)
+#define pDiagClOlDelay ((unsigned short*)0xFFFF79BE)
+#define pDiagClOlThreshold ((unsigned short*)0xFFFF79C0)
+#define pDiagClOlInProgress ((unsigned char*)0xFFFF79C4)
+#define pDiagPolfActive ((unsigned char*)0xFFFF79EE)
+#define pDiagAf1ResPreSub ((float*)0xFFFF6538)
+#define pDiagAfCurrent ((float*)0xFFFF6350)
+

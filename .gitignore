@@ -97,3 +97,10 @@ Thumbs.db
 
 !HEWTemplate/*
 !HEWTemplate/MerpMod/*
+
+# Linux build outputs (generated)
+build_linux/
+
+# Python caches
+__pycache__/
+*.pyc

@@ -1,0 +1,3 @@
+name	start	end	size	read	write	exec	initialized
+ram	00000000	000FFFFF	1048576	true	true	true	true
+RAM	FFFF0000	FFFFFFFF	65536	true	true	false	false

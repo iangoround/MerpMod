@@ -244,12 +244,26 @@ modinfo	:	ModInfo OpDelim
 //CEL HACKS			//
 //					//
 //////////////////////
+	/*
+	 * AE5L500L (2026-11-24): repointing hCelSignal from the OEM CEL byte to
+	 * &pRamVariables->CelSignal (RAM hole +0x68 = 0xFFFFB788) causes a crank/no-start
+	 * on this ECU. Hook isolation proved that restoring the OEM pointer makes the
+	 * engine start; the exact alias mechanism is not yet proven (no direct xrefs).
+	 * CEL_SIGNAL_HOOK_DISABLED keeps the patch as a validated no-op by default.
+	 * Advanced users may re-enable it only after pairing BOTH CEL pointers and
+	 * bench-testing (see Docs/AE5L500L/RESEARCH_FINDINGS.md).
+	 */
+	#ifdef CEL_SIGNAL_HOOK_DISABLED
+	#define CEL_SIGNAL_HOOK_TARGET ((int)pCelSignalOem)
+	#else
+	#define CEL_SIGNAL_HOOK_TARGET ((int)&(pRamVariables->CelSignal))
+	#endif
 	const MetaReplace CelTriggerHookPatch METADATA =
 		{
 			op: OpReplace4Bytes,
 			address: hCelSignal,
 			oldval: (int)pCelSignalOem,
-			newval: (int)&(pRamVariables->CelSignal),
+			newval: CEL_SIGNAL_HOOK_TARGET,
 			name: STR(CEL Signal Hook)
 		};
 #endif
@@ -665,6 +679,9 @@ const MetaPatch RomHoleCodePatch METADATA =
 	name: STR(Rom Hole Code Patch)
 };
 
-const long endoffile[2] METADATA = {0x00090009,0x00090009};
+// Keep the terminator in its own section so linkers that reorder input
+// sections cannot place it before the patch records (SharpTune stops parsing
+// the metadata cookie stream at the first 0x00090009 cookie).
+const long endoffile[2] __attribute__ ((section ("MetaDataEnd"),aligned(4))) = {0x00090009,0x00090009};
 
 		

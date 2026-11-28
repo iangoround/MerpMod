@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<rom>
+  <romid>
+    <include>AE5L500L</include>
+    <memmodel>SH7058</memmodel>
+    <filesize>1048kb</filesize>
+    <xmlid>AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02</xmlid>
+    <internalidaddress>DAE88</internalidaddress>
+    <internalidstring>AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02</internalidstring>
+    <internalidhex>4145354C3530304C2E4D6552704D6F442E466C6173682E54657374696E672E2E32332E31312E32362E32312E3032</internalidhex>
+    <ecuid>9D9B2CA631</ecuid>
+    <year>13</year>
+    <market>USDM</market>
+    <make>Subaru</make>
+    <model>Impreza</model>
+    <submodel>WRX</submodel>
+    <transmission>MT</transmission>
+    <flashmethod>subarucan</flashmethod>
+    <checksummodule>subarudbw</checksummodule>
+  </romid>
+  <include>AE5L500L</include>
+  <table name="FBKC Threshold" address="DB7E4" />
+  <table name="FBKC Flash Speed" address="DB7B4" />
+  <table name="FBKC Flash Count" address="DB7B8" />
+  <table name="FBKC Severe Knock Threshold" address="DB7E8" />
+  <table name="FBKC Severe Knock Flash Speed" address="DB7BC" />
+  <table name="FBKC Severe Knock Flash Count" address="DB7C0" />
+  <table name="FBKC Load Threshold" address="DB7EC" />
+  <table name="IAM Flash Threshold" address="DB7D8" />
+  <table name="IAM Flash Count" address="DB7DC" />
+  <table name="IAM Flash Speed" address="DB7E0" />
+  <table name="EGT AF1 Resistance Threshold" address="DB7F4" />
+  <table name="EGT Flash Speed" address="DB7C4" />
+  <table name="EGT Flash Count" address="DB7C8" />
+  <table name="EGT Load Threshold" address="DB7F0" />
+  <table name="ECT Flash Speed" address="DB7CC" />
+  <table name="ECT Flash Count" address="DB7D0" />
+  <table name="ECT Flash Temperature Threshold" address="DB7D4" />
+  <table name="Rev Limit (Redline)" address="DB768" />
+  <table name="Flat Foot Shift Mode" address="DB78C" />
+  <table name="Flat Foot Shift Delta (Automatic Limit)" address="DB790" />
+  <table name="Flat Foot Shift Delta (Static Limit)" address="DB774" />
+  <table name="Flat Foot Shift Minimum Speed Threshold" address="DB778" />
+  <table name="Flat Foot Shift Minimum RPM Threshold" address="DB77C" />
+  <table name="LC Maximum Speed Threshold" address="DB780" />
+  <table name="LC Minimum Throttle Threshold" address="DB7AC" />
+  <table name="FFS Minimum Throttle Threshold" address="DB7B0" />
+  <table name="FFS Gear Ratios" address="DB794" />
+  <table name="Rev Limit (Launch Control)" address="DB784" />
+  <table name="ECU Identifier" address="D97EC" />
+  <table name="Engine Load Smoothing Factor A" address="C2D40" />
+  <table name="Engine Load Smoothing Factor B" address="C2D3C" />
+  <table name="Engine Load Smoothing Factor Alternate" address="C2D38" />
+  <table name="Engine Load Smoothing Factor Final" address="C2D48" />
+  <table name="Volumetric Efficiency Table 1" address="DB140">
+    <table name="X" address="DB080" />
+    <table name="Y" address="DB0E0" />
+  </table>
+  <table name="Atmospheric Pressure Compensation" address="DB614">
+    <table name="X" address="DB5DC" />
+    <table name="Y" address="DB5F8" />
+  </table>
+  <table name="SD Blending Table" address="DB6E4">
+    <table name="X" address="DB694" />
+    <table name="Y" address="DB6BC" />
+  </table>
+  <table name="Engine Displacement" address="DB07C" />
+  <table name="Speed Density Mode" address="DB070" />
+  <table name="Speed Density Constant" address="DB078" />
+</rom>

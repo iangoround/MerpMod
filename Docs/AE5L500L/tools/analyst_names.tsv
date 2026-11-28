@@ -1,0 +1,38 @@
+# Analyst-assigned names for Ghidra functions, AE5L500L stock ROM.
+# address<TAB>name<TAB>evidence
+# Names are inferences from decompiled control flow / literal pools, not OEM symbols.
+0x0001383C	sWgdc	WGDC routine containing all OEM boost table pulls; hook slot 0x4A574 holds it
+0x00013D58	sWgdc0	Secondary WGDC routine (sibling AE5IB00V 0x139E8)
+0x00021A18	sFuelStatusSubstitute	Substitutes lambda 1.0 when 0xFFFF5C44==0 or 0xFFFF65F2==1
+0x000213F2	sFrontO2Monitor	Front O2 / P0132 monitor body 0x213F2..0x21714 (not split by Ghidra)
+0x00031CFA	sFuelFinalizeRoot	Fuel-finalization pipeline root (mode gate 0xFFFF65EC)
+0x00031D90	sAf1ResBandCheck	pAf1Res 500/550 band check + lookups
+0x0003201E	sFuelCombiner_3201E	Fuel combiner stage
+0x00032088	sFuelCombiner_32088	Fuel combiner stage
+0x000321E0	sFuelCombiner_321E0	Large combiner using sOutsideBand
+0x00032AEC	sModeGatedAf1ResCopy	Mode-gated copy of pAf1Res to 0xFFFF771C
+0x00032E04	sFuelPipeline_32E04	Downstream fuel pipeline
+0x000332E0	sPeriodicTask_332E0	Main periodic task; calls CL compensation helpers
+0x00033634	s33634	CL compensation helper (SD-Flash decomp)
+0x00033C9C	sClCompLoadSelector	CL load-comp selector; writes 0xFFFF77D8 only (does not force OL)
+0x00033CF8	s33CF8	CL compensation helper (SD-Flash decomp)
+0x00033FAA	s33FAA	CL compensation helper (SD-Flash decomp)
+0x0003407C	s3407C	CL compensation helper (SD-Flash decomp)
+0x00034284	s34284	CL compensation helper (SD-Flash decomp)
+0x00036048	sPolf	Primary open-loop fueling decision; GBR 0xFFFF7988
+0x000362FE	sClOlDelayCounter	CL/OL delay counter; struct 0xFFFF79BC
+0x00036416	sClOlTransition	CL/OL condition flags + delay source selection
+0x00036824	sFuelTargetCompRamp	Fuel-target ramp / rate limit; GBR 0xFFFF7988
+0x0003B644	sRevLimStart	Stock rev-limit start; hook slot 0x4ACB8
+0x0003D2D8	sRevLimEnd	Rev-limit delete / tail-call target
+0x00040026	sBaseTiming	Base timing routine; hook slot 0x4AD9C
+0x00042EB4	s42EB4	Delay/learning decay accumulator gated by 0xFFFF79C4
+0x00044CC6	s44CC6	CL/OL delay counter consumer
+0x0007FD9A	sCelTrigger	CEL output trigger routine (pattern at 0x7FD34)
+0x000BE554	sBE554	Counter helper used across fuel control
+0x000BE608	sOutsideBand	Float outside-band helper
+0x000BE830	sPull2DFloat	2D float interpolation (261 static callers)
+0x000BE8AC	sPull3DFloatAlt	Alternative 3D pull used by delay counter
+0x000BE8E4	sPull3DFloat	3D float interpolation (105 static callers)
+0x000BE960	sMaxFloat	Float max helper
+0x000BEA6C	sShortToFloat	u16 -> float scaling helper (sShortToFloat candidate)

@@ -1,0 +1,15 @@
+=== SharpTune-compatible patch validation (Python port) ===
+ROM: ../SD-Flash/roms/AE5L500L.bin SHA256 4fe88a9ccef166127b7741dffa583cac015ed8a604f3d71d436a5c35abe8ef82
+MODID: AE5L500L.MeRpMoD.Flash.Testing..19.11.26.16.22
+
+[OK]   Calibration ID Patch @ 0x002004..0x00200b (8 bytes)
+[OK]   ECU ID Patch @ 0x0d97ec..0x0d97f0 (5 bytes)
+[OK]   Rev Limit Subroutine Hook @ 0x04acb8..0x04acbb (4 bytes)
+[OK]   Memory Reset Subroutine Hook @ 0x00fce8..0x00fceb (4 bytes)
+[OK]   Speed Density Maf Subroutine Hook @ 0x004a88..0x004a8b (4 bytes)
+[OK]   CEL Signal Hook @ 0x07ff04..0x07ff07 (4 bytes)
+[OK]   Rom Hole Code Patch @ 0x0dae88..0x0dcad4 (7245 bytes)
+
+Patched bytes changed: 7183
+Reverted == OEM: True
+RESULT: PASS (apply/remove round trip)

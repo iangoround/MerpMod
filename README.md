@@ -10,6 +10,20 @@ Mods require custom definition files to edit and log. Please see the definition 
 
 After patching, it is normal to receive a checksum error when opening the rom in ECUFlash. Always click yes to correct the checksum.
 
+## AE5L500L (SH7058, 2013 WRX) work
+
+Reverse-engineering notes, the complete OEM function map (4,035 functions),
+hook/RAM safety analysis, definition bundle and validation reports for the
+AE5L500L target live in [Docs/AE5L500L](Docs/AE5L500L/README.md).
+
+**Safety note:** the original AE5L500L Flash build's CEL hook
+(`hCelSignal 0x7FF04 -> 0xFFFFB788`) causes crank/no-start. The source now
+defaults that patch to a validated no-op (`CEL_SIGNAL_HOOK_DISABLED`). Only
+bench/test ECUs — the mod tables are placeholders, not a base map. A Linux
+`sh-elf-gcc` build plus a Python port of SharpTune's patch path is in
+`Docs/AE5L500L/tools/make_flash.sh`; it produces a handoff package for the
+ECUFlash machine (checksum correction and flashing still happen there).
+
 The default tables included in the mods ARE NOT BASE MAPS, you will need to FIND/CREATE YOUR OWN BASE MAP!!
 
 # How to compile

@@ -1,0 +1,43 @@
+# Key OEM routines for the AE5L500L function map.
+# One function-entry address per line; hex with 0x prefix.
+# Core interpolation / math helpers
+0x000BE830   # sPull2DFloat
+0x000BE8E4   # sPull3DFloat
+0x000BE8AC   # sPull3DFloatAlt
+0x000BE554   # counter helper / sBE554
+0x000BE608   # sOutsideBand
+0x000BE960   # sMaxFloat
+0x000BEA6C   # sShortToFloat candidate (Switch build)
+# Periodic task / fuel control
+0x000332E0   # sPeriodicTask_332E0 (WGDC/main timer driver)
+0x00033C9C   # sClCompLoadSelector
+0x00033CF8   # s33CF8
+0x00033634   # s33634
+0x00033FAA   # s33FAA
+0x0003407C   # s3407C
+0x00034284   # s34284
+0x00036048   # sPolf (primary open-loop fueling decision)
+0x000362FE   # sClOlDelayCounter
+0x00036416   # sClOlTransition
+0x00036824   # sFuelTargetCompRamp
+0x00042EB4   # delay/learning accumulator
+0x00044CC6   # CL/OL delay counter consumer
+# Fuel finalization / AF1 result pipeline
+0x00031CFA
+0x00031D90
+0x0003201E
+0x00032088
+0x000321E0
+0x00032AEC
+0x00032E04
+# MAF, boost, WGDC, timing, POLF
+0x00004A2C   # sMafCalc
+0x0001383C   # sWgdc
+0x00013D58   # sWgdc0
+0x00040026   # sBaseTiming
+0x00010290   # sMemoryReset
+0x0003B644   # sRevLimStart
+0x0007FD9A   # sCelTrigger
+# Diagnostic / DTC / OBD
+0x00021A18   # fuel-system-status byte reader
+0x0009A75B   # P0132 enable candidate

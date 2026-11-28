@@ -1,0 +1,38 @@
+=== Definitions bundle: MerpMod/Definitions (copied from SD-Flash/definitions) ===
+Bundle root: /home/ian/Documents/GitHub/MerpMod/Definitions
+Source root: /home/ian/Documents/GitHub/SD-Flash/definitions (present)
+
+| Path (relative) | Bytes | SHA-256 | XML | Identical to SD-Flash |
+|---|---:|---|---|---|
+| ECUFlash/rommetadata/subaru/0MerpMod/Testing/AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02.xml | 3413 | `ac82ae9fa32c76eb…` | parsed | yes |
+| ECUFlash/rommetadata/subaru/Bases/32BITBASE.xml | 688297 | `ef2212e03319533d…` | parsed | yes |
+| ECUFlash/rommetadata/subaru/Impreza WRX/AE5L500L.xml | 35659 | `675eb2ece8fdcc97…` | parsed | yes |
+| RomRaider/ecu/standard/MerpMod/Testing/AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02.xml | 703700 | `fb36d2ac4d47352e…` | parsed | yes |
+| RomRaider/ecu/standard/MerpMod/Testing/AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02.xml.pre-merpmod-restore.bak | 691096 | `1b61fdf3535ab095…` | - | yes |
+| RomRaider/ecu/standard/MerpMod/Testing/AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02.xml.pre-reorder.bak | 704206 | `1054431031b8726a…` | - | yes |
+| RomRaider/ecu/standard/RR_AE5L500L.xml | 690253 | `70f2cf40e58f2b08…` | parsed | yes |
+| RomRaider/logger/MerpMod/Testing/AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02.xml | 1580879 | `7e8a63c6028344ff…` | parsed | yes |
+| RomRaider/logger/MerpMod/Testing/AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02.xml.pre-transport-fix.bak | 1580646 | `c52fc45a9bf0703d…` | - | yes |
+| RomRaider/logger/MerpMod/Testing/logger.dtd | 3643 | `725149914823162b…` | not-xml (ParseError) | yes |
+| RomRaider/logger/MerpMod/Testing/logger.dtd.pre-transport-fix.bak | 3205 | `f016cdef1ea4706a…` | - | yes |
+| RomRaider/logger/standard/logger.xml | 2074498 | `2878147b1af8a4f8…` | parsed | yes |
+
+### AE5L500L identity attributes
+
+- `ECUFlash/rommetadata/subaru/0MerpMod/Testing/AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02.xml` <romid>: {'xmlid': 'AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02', 'internalidaddress': 'DAE88', 'internalidstring': 'AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02', 'internalidhex': '4145354C3530304C2E4D6552704D6F442E466C6173682E54657374696E672E2E32332E31312E32362E32312E3032', 'ecuid': '9D9B2CA631', 'year': '13', 'make': 'Subaru', 'model': 'Impreza'}
+- `ECUFlash/rommetadata/subaru/Impreza WRX/AE5L500L.xml` <romid>: {'xmlid': 'AE5L500L', 'internalidaddress': '2004', 'internalidstring': 'AE5L500L', 'ecuid': '8A12584007', 'year': '13', 'make': 'Subaru', 'model': 'Impreza'}
+- `RomRaider/ecu/standard/MerpMod/Testing/AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02.xml` <romid>: {'xmlid': 'AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02', 'internalidaddress': 'DAE88', 'internalidstring': 'AE5L500L.MeRpMoD.Flash.Testing..23.11.26.21.02', 'internalidhex': '4145354C3530304C2E4D6552704D6F442E466C6173682E54657374696E672E2E32332E31312E32362E32312E3032', 'ecuid': '9D9B2CA631', 'year': '13', 'make': 'Subaru', 'model': 'Impreza'}
+- `RomRaider/ecu/standard/RR_AE5L500L.xml` <romid>: {'xmlid': 'AE5L500L', 'internalidaddress': '2004', 'internalidstring': 'AE5L500L', 'ecuid': '8A12584007', 'year': '13', 'make': 'Subaru', 'model': 'Impreza'}
+
+### Notes / hazards
+
+- ECUFlash must point at `ECUFlash/rommetadata/subaru` (not the parent, not `subaru metric`):
+  otherwise the wrong `Bases/32BITBASE.xml` wins and MerpMod tables disappear.
+- Mod definitions belong in `0MerpMod/Testing` (leading zero); stale dated XML in that
+  directory shadows newer definitions.
+- Flash and Switch mods share CALID `AE5L500L` and `internalidaddress=DAE88`, so RomRaider
+  can select the wrong definition. Keep only the definition for the ROM being opened.
+- Some RomRaider tables declare `endian="little"` although the ROM data is big-endian.
+- `file_hashes.txt` in SD-Flash is a stale 2026-11-20 manifest; do not use it as ground truth.
+
+RESULT: PASS (all files match the SD-Flash source)

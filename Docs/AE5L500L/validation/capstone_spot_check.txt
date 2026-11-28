@@ -1,0 +1,22 @@
+=== Capstone 5.x SH-4/BE/SHFPU spot check (independent of Ghidra) ===
+ROM: /home/ian/Documents/GitHub/SD-Flash/roms/AE5L500L.bin
+
+[OK] sMafCalc loads hMafCalc slot: expect literal 4a88
+    0x004A38: mov.l 0x4a88,r3
+[OK] CEL driver loads hCelSignal slot: expect literal 7ff04
+    0x07FE3E: mov.l 0x7ff04,r1
+    0x07FE58: mov.l 0x7ff04,r1
+    0x07FE72: mov.l 0x7ff04,r1
+    0x07FE92: mov.l 0x7ff04,r1
+    0x07FEA2: mov.l 0x7ff04,r1
+[OK] sRevLimStart loads flag pool: expect literal 3b788
+    0x03B6A2: mov.l 0x3b788,r5
+    0x03B6AE: mov.l 0x3b788,r5
+    0x03B6BC: mov.l 0x3b788,r5
+    0x03B6CC: mov.l 0x3b788,r5
+    0x03B6F2: mov.l 0x3b788,r5
+    0x03B6F8: mov.l 0x3b788,r5
+[OK] sPolf loads GBR base pool: expect literal 36264
+    0x036058: mov.l 0x36264,r0
+
+RESULT: PASS (0 issue(s))
