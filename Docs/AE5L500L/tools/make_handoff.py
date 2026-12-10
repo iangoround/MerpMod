@@ -50,7 +50,9 @@ def main() -> None:
     ]
     for name, a in [("hMafCalc", 0x4A88), ("hCelSignal", 0x7FF04),
                     ("hMemoryReset", 0xFCE8), ("hRevLimDelete", 0x4ACB8),
-                    ("hWgdc", 0x4A574)]:
+                    ("hWgdc", 0x4A574), ("hPolfVector", 0x4ACDC),
+                    ("hDelaySelSidrive", 0x367F4), ("hDelaySelMain", 0x367F8),
+                    ("hDelaySelAlt", 0x367FC), ("hDelaySelAlt2", 0x369EC)]:
         lines.append(f"| {name} | {a:#08x} | {u32(oem, a):#010x} | {u32(patched, a):#010x} |")
     lines += [
         "",

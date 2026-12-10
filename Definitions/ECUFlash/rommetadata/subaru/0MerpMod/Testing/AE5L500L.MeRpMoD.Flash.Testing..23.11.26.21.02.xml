@@ -66,5 +66,6 @@
   </table>
   <table name="Engine Displacement" address="DB07C" />
   <table name="Speed Density Mode" address="DB070" />
+  <table name="Force Open Loop" address="DB7FC" />
   <table name="Speed Density Constant" address="DB078" />
 </rom>

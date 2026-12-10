@@ -615,6 +615,62 @@ const MetaReplace POLFHook METADATA =
 
 #endif
 
+#if OL_FORCE_HACKS && defined(hPolfVector) && defined(hDelaySelMain)
+////////////////////
+//					//
+// OPEN LOOP FORCE	//
+//					//
+////////////////////
+	// Route the OEM sPolf call through the open-loop-force hook. The slot
+	// has exactly one reader in the stock ROM (mov.l 0x4acdc,r2 at 0x4AAB4),
+	// so this intercepts every sPolf invocation.
+	const MetaReplace OlForcePolfHookPatch METADATA =
+	{
+		op: OpReplace4Bytes,
+		address: hPolfVector,
+		oldval: sPolf,
+		newval: (int)OlForcePolfHook,
+		name: STR(Open Loop Force POLF Vector Hook)
+	};
+
+	// Repoint the four sClOlTransition delay-selection literals at the RAM
+	// shadow words; OlForceUpdateShadow() keeps them equal to the OEM
+	// calibration values (flag off) or zero (flag on = full-time open loop).
+	const MetaReplace OlForceDelaySelSidrive METADATA =
+	{
+		op: OpReplace4Bytes,
+		address: hDelaySelSidrive,
+		oldval: dClOlDelaySidrive,
+		newval: (int)&(pRamVariables->OlDelayShadowSidrive),
+		name: STR(OL Force Delay Shadow SI-DRIVE)
+	};
+	const MetaReplace OlForceDelaySelMain METADATA =
+	{
+		op: OpReplace4Bytes,
+		address: hDelaySelMain,
+		oldval: dClOlDelayMain,
+		newval: (int)&(pRamVariables->OlDelayShadowMain),
+		name: STR(OL Force Delay Shadow Main)
+	};
+	const MetaReplace OlForceDelaySelAlt METADATA =
+	{
+		op: OpReplace4Bytes,
+		address: hDelaySelAlt,
+		oldval: dClOlDelayAlt,
+		newval: (int)&(pRamVariables->OlDelayShadowAlt),
+		name: STR(OL Force Delay Shadow Alternate)
+	};
+	const MetaReplace OlForceDelaySelAlt2 METADATA =
+	{
+		op: OpReplace4Bytes,
+		address: hDelaySelAlt2,
+		oldval: dClOlDelayAlt2,
+		newval: (int)&(pRamVariables->OlDelayShadowAlt2),
+		name: STR(OL Force Delay Shadow Alt2)
+	};
+
+#endif
+
 #if E85_HACKS
 //////////////////////
 //					//

@@ -30,5 +30,6 @@
 #define POLF_HACKS 0		//	
 #define PGWG_HACKS 0		//
 #define INJECTOR_HACKS 0	//
+#define OL_FORCE_HACKS 1	// Force open loop switch for tuning (calibration flag, off by default)
 							//
 //////////////////////////////	

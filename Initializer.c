@@ -152,6 +152,13 @@ pRamVariables->CruiseCoastLast = TestCruiseCoastSwitch();
 	pRamVariables->MafMode = DefaultMafMode;
 #endif
 
+#if OL_FORCE_HACKS
+	// Seed the CL/OL delay shadow words before the first periodic task can
+	// read them through the repointed sClOlTransition literals. OlForcePolfHook
+	// refreshes them every POLF cycle afterwards.
+	OlForceUpdateShadow();
+#endif
+
 pRamVariables->ECUIdentifier = *(long*)dEcuId;
 pRamVariables->HardResetFlag = HardResetFlagDisabled;
 

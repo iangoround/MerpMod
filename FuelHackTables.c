@@ -387,3 +387,17 @@ ThreeDTable FuelRamTable FUELDATA = {
 #endif
 	
 #endif
+
+#if OL_FORCE_HACKS
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+//!! Open Loop Force flag
+//!!
+//!! 0 = stock CL/OL behaviour (shadow delay words track the OEM calibration)
+//!! 1 = full-time open loop: sClOlTransition's delay-selection literals read
+//!!     zeros, so the selected CL-to-OL delay is always 0 and the ECU takes
+//!!     its own force-open-loop state every cycle (counter sentinel 0xFFFF,
+//!!     threshold 0, delay-in-progress 0). Tuning only - do not leave enabled
+//!!     permanently: closed-loop fuel trims no longer correct fueling errors.
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+unsigned char ForceOpenLoopFlag FUELDATA = 0;
+#endif

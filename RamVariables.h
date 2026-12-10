@@ -269,6 +269,18 @@ typedef struct
 	unsigned long ScannedStackPointer;
 #endif
 
+#if OL_FORCE_HACKS
+	// Open loop force: shadow copies of the OEM CL-to-OL delay calibration.
+	// The four sClOlTransition delay-selection literals (0x367F4/0x367F8/
+	// 0x367FC/0x369EC) are repointed here; OlForceUpdateShadow() refreshes
+	// them every POLF cycle from ForceOpenLoopFlag (0 = stock values,
+	// 1 = all zero -> full-time open loop).
+	unsigned short OlDelayShadowSidrive;
+	unsigned short OlDelayShadowAlt2;
+	unsigned short OlDelayShadowAlt;
+	unsigned short OlDelayShadowMain;
+#endif
+
 long	RamHoleSpace;
 char	RamHoleEndMarker;
 	

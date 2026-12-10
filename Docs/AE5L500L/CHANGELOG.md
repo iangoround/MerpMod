@@ -1,5 +1,38 @@
 # Changes in this pass (2026-11-28)
 
+> **2026-12-10 update:** the Force Open Loop flag (`OL_FORCE_HACKS`) was added
+> on top of this pass — see [OL_FORCE.md](OL_FORCE.md) and the
+> [2026-12-10 section](#2026-12-10--force-open-loop-flag) below.
+
+## 2026-12-10 — Force Open Loop flag
+
+- New `OL_FORCE_HACKS` feature (Flash config, on by default; flag itself
+  defaults to 0 = stock behavior): calibration flag **"Force Open Loop"**
+  forces full-time open loop fueling for tuning, in the ECU's own force-OL
+  state, without DTC-visible inconsistencies. Full design, addresses, DTC
+  analysis and validation status: [OL_FORCE.md](OL_FORCE.md).
+- Source: `Flash.h`, `Targets/AE5L500L.h`(+`TargetHeader.h`), `Externs.h`,
+  `RamVariables.h` (4 shadow u16 at struct tail), `FuelHackTables.c` (flag),
+  `FuelHacks.c` (hook), `Initializer.c` (boot seed), `Metadata.c` (5
+  baseline-validated patches: sPolf vector `0x4ACDC` + the four
+  `sClOlTransition` delay literals `0x367F4/8/C`, `0x369EC`), `Definition.c`
+  (`DEFNEW1D`).
+- Definitions (both `Definitions/` and `SD-Flash/definitions/`, in sync):
+  flag entry in the EcuFlash mod XML, RomRaider `Switch` block (OFF/ON),
+  `ForceOpenLoop` bloblist scaling + `MerpMod Fueling` table def in
+  `32BITBASE.xml`.
+- `generate_defs.py` **bug fix**: 3D tables previously emitted the C descriptor
+  address and stale nested X/Y axis addresses; now they emit data-cell +
+  descriptor-pointer axis addresses for both editors, and
+  `Bases/32BITBASE.xml` ships with the bundle. The 2026-11-28 bundle has the
+  same latent bug (its definitions were never opened in EcuFlash).
+- `make_handoff.py`: hook verification table extended with the 5 new slots.
+- Tooling: `SD-Flash/docs/diagnostics/build_ol_force_rom.py` assembles the
+  final ROM (MerpMod build + VE table transplant from the current VE
+  candidate, with axis/cell/range verification).
+
+## 2026-11-28 pass (original)
+
 All changes are in the MerpMod working repo. The stock ROM and existing shipped
 patch files were not modified; a newly built `patched.bin` is generated under
 the gitignored `build_linux/` directory as a handoff artifact.

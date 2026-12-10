@@ -72,3 +72,60 @@ EcuHacksMain();
 	PolfHooked();
 }
 #endif
+
+#if OL_FORCE_HACKS
+////////////////////////////
+// Open Loop Force (TODO: switch to force open loop for tuning)
+//
+// Mechanism (verified against Ghidra, see Docs/AE5L500L/OL_FORCE.md):
+//   sClOlTransition (0x36416) picks the CL-to-OL delay from four OEM
+//   calibration u16 values (0xCBC58/0xCBC5E/0xCBC5C/0xCBC5A) via the
+//   literal pointers at 0x367F4/0x367F8/0x367FC/0x369EC, then stores the
+//   selected delay to state+0x20 (0xFFFF79C0). sPolf (0x36048) takes its
+//   open-loop branch whenever counter (0xFFFF79BE) >= that threshold, and
+//   sClOlDelayCounter (0x362FE) forces counter = 0xFFFF and clears the
+//   delay-in-progress byte (0xFFFF79C4) whenever the delay is 0.
+//
+//   The four literal pointers are repointed at the shadow words below and
+//   this hook (installed at the sPolf vector slot 0x4ACDC, so it runs in
+//   place of every OEM sPolf call) refreshes them each POLF cycle:
+//     ForceOpenLoopFlag = 0 -> shadows track the OEM calibration values,
+//                              behaviour is identical to stock.
+//     ForceOpenLoopFlag = 1 -> shadows are zero, so the OEM transition
+//                              logic itself selects delay 0 every cycle:
+//                              full-time open loop, in the same consistent
+//                              state the ECU produces under its own force
+//                              conditions (high load/RPM/EGT/etc.). No DTC
+//                              monitor sees an inconsistent state.
+//
+//   The original sPolf is called through OlPolfHooked, exactly like the
+//   other MerpMod hooks; nothing else in the CL/OL or fuel path changes.
+////////////////////////////
+
+void (*OlPolfHooked)() __attribute__ ((section ("RomHole_Functions"))) = (void(*)()) sPolf;
+
+void OlForceUpdateShadow()
+{
+	if (ForceOpenLoopFlag)
+	{
+		pRamVariables->OlDelayShadowSidrive = 0;
+		pRamVariables->OlDelayShadowAlt2    = 0;
+		pRamVariables->OlDelayShadowAlt     = 0;
+		pRamVariables->OlDelayShadowMain    = 0;
+	}
+	else
+	{
+		pRamVariables->OlDelayShadowSidrive = *(volatile unsigned short*)dClOlDelaySidrive;
+		pRamVariables->OlDelayShadowAlt2    = *(volatile unsigned short*)dClOlDelayAlt2;
+		pRamVariables->OlDelayShadowAlt     = *(volatile unsigned short*)dClOlDelayAlt;
+		pRamVariables->OlDelayShadowMain    = *(volatile unsigned short*)dClOlDelayMain;
+	}
+}
+
+void OlForcePolfHook()
+{
+	OlForceUpdateShadow();
+
+	OlPolfHooked();
+}
+#endif

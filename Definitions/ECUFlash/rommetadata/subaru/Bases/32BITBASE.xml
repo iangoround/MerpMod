@@ -83,6 +83,10 @@
 		<data name="Static" value="01"/>
 		<data name="Automatic" value="02"/>
 	</scaling>
+	<scaling name="ForceOpenLoop" storagetype="bloblist">
+		<data name="Off - stock CL/OL" value="00"/>
+		<data name="On - full-time open loop" value="01"/>
+	</scaling>
 	<scaling name="ForcePassReadinessMonitors" storagetype="bloblist">
 		<data name="disabled" value="64B0"/>
 		<data name="enabled" value="E400"/>
@@ -629,6 +633,9 @@
 		</table>
 	</table>
 
+	<table name="Force Open Loop" category="MerpMod Fueling" type="1D" scaling="ForceOpenLoop">
+		<description>Forces full-time open loop fueling for VE/tuning work. The ECU then runs its own force-open-loop state every cycle (CL-to-OL delay forced to zero). Use temporarily only: closed-loop fuel trims no longer correct fueling errors while enabled, and the POLF/Primary Open Loop Fueling tables determine fueling instead of the closed-loop target.</description>
+	</table>
 	<table name="Launch Control Fueling Mode" category="MerpMod Fueling" type="1D" scaling="LCFuelMode"/>
 
 	<table name="Launch Control Enrichment (Lock Mode)" category="MerpMod Fueling" type="2D" level="4" scaling="EstimatedAir/FuelRatio">

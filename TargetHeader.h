@@ -1,5 +1,5 @@
 #define MOD_ECUID 9D9B2CA631
-#define MOD_DATE 23.11.26.21.02
+#define MOD_DATE 10.12.26.05.30
 #include "Flash.h"
 #define MOD_CONFIG Flash
 #define MOD_BUILD Testing
@@ -113,6 +113,32 @@
 #define hTablePolfKcaBLo (0x000362B0)
 #define tPolfKcaBHi (0x000AD6A4)
 #define hTablePolfKcaBHi (0x000362B4)
+
+/////////////////////
+// Open Loop Force Hack (TODO: switch to force open loop for tuning)
+//
+// sPolf (0x36048) is called through the OEM vector slot at 0x4ACDC
+// (single reader: mov.l 0x4acdc,r2 / jsr @r2 at 0x4AAB4). The CL/OL
+// transition (sClOlTransition @ 0x36416) selects the CL-to-OL delay from
+// four calibration u16 values through literal pointers, and stores the
+// selected delay to state+0x20 (0xFFFF79C0, the threshold sPolf compares
+// against the counter at 0xFFFF79BE). When the selected delay is 0,
+// sClOlDelayCounter forces the counter to the 0xFFFF sentinel and the
+// delay-in-progress byte (0xFFFF79C4) stays 0 - the same state the OEM
+// code produces when its own force conditions (high load/RPM/EGT/etc.)
+// zero the delay. Redirecting the four literal pointers at RAM shadow
+// words lets the ForceOpenLoopFlag calibration select that state at
+// runtime without touching any other CL/OL consumer.
+/////////////////////
+#define hPolfVector (0x0004ACDC)       // OEM vector slot that calls sPolf
+#define dClOlDelaySidrive (0x000CBC58) // CL to OL delay, SI-DRIVE (stock 0)
+#define dClOlDelayAlt2 (0x000CBC5A)    // CL to OL delay, second alternate (stock 1250)
+#define dClOlDelayAlt (0x000CBC5C)     // CL to OL delay, alternate (stock 1250)
+#define dClOlDelayMain (0x000CBC5E)    // CL to OL delay, main (stock 750)
+#define hDelaySelSidrive (0x000367F4)  // sClOlTransition literal: SI-DRIVE delay pointer
+#define hDelaySelMain (0x000367F8)     // sClOlTransition literal: main delay pointer
+#define hDelaySelAlt (0x000367FC)      // sClOlTransition literal: alternate delay pointer
+#define hDelaySelAlt2 (0x000369EC)     // sClOlTransition literal: second alternate delay pointer
 
 /////////////////////
 // Timing Hacks

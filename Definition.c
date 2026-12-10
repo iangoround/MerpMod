@@ -383,8 +383,12 @@ DEFNEW3D("Primary Open Loop Fueling Table 2",FuelTable2i);
 DEFNEW3D("Launch Control Fuel Enrichment",LCFuelEnrichTable);	
 DEFNEW1D("Launch Control Fueling Mode",DefaultLCFuelMode);	
 DEFNEW1D("Launch Control Enrichment (Lock Mode)",DefaultLCFuelLock);
-DEFNEW1D("Default Launch Control Fueling Compensation Multiplier",DefaultLCFuelEnrichMultiplier);	
+DEFNEW1D("Default Launch Control Fueling Compensation Multiplier",DefaultLCFuelEnrichMultiplier)	
 
+#endif
+
+#if OL_FORCE_HACKS
+DEFNEW1D("Force Open Loop",ForceOpenLoopFlag);
 #endif
 
 #if PROG_MODE

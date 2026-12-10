@@ -54,6 +54,8 @@ void WGDCHack(void) ROMCODE;
 void TargetBoostHack(void) ROMCODE;
 void InjectorHack() ROMCODE;
 void POLFHack()  ROMCODE;
+void OlForcePolfHook() ROMCODE;
+void OlForceUpdateShadow() ROMCODE;
 float TimingHack()  ROMCODE;
 float Pull2DRamHook(float* table, float xLookup) ROMCODE;
 float Pull2DRamHookTipIn(float* table, float xLookup) ROMCODE;
@@ -215,6 +217,10 @@ extern float CelsiusToKelvin;
 extern float Displacement;
 extern float SpeedDensityConstant;
 extern unsigned char DefaultMafMode;
+
+#if OL_FORCE_HACKS
+extern unsigned char ForceOpenLoopFlag;
+#endif
 
 extern unsigned char DefaultLCTimingMode;
 extern float DefaultLCTimingLock;
