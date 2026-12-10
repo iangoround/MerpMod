@@ -86,3 +86,19 @@ Chase: unusually large "AF Learning" values (SSM channel P4, `A/F Learning #1`, 
 - Ghidra session on `SD-Flash/roms/AE5L500L.bin` (stock; SuperH4 BE). Key artifacts: `ghidra/xrefs_all.tsv`, `functions_full.tsv`, `symbols.tsv`, decomp files under `ghidra/`.
 - Functions cited: `0x49B80/0x49CCC` (dispatcher), `0x34506` (orchestrator), `0x22F6E` (fault gate), `0x71B34` (status), `0x34860` (integrator), `0x34AF8` (limiter), `0x34464` (secondary writer), `0x42EB4` (WGDC accumulator, for contrast), `0x22D8C` (fuel-mode band writer).
 - Log side: `gui_drive_log.csv` session markers + `cl_ol`/`afr`/`inj`/`tps`/`mr` columns; analysis scripts in ECU-Link (`drive_review*.py`, Dec 2026).
+
+## 8. Sensor alignment note (added 2026-12-10, post-analysis)
+
+The OEM-vs-wideband agreement cited in §2 (Δ ≈ +0.117 ± 0.237, closed loop)
+treated both sensors as simultaneous. A follow-up measurement on the same
+drive (25,374 clean closed-loop samples) decomposed that scatter into a
+constant calibration offset of −0.121 AFR (OEM−WB; the OEM reads richer)
+plus a +111 ms logging lag on the wideband side (AEM controller filtering +
+10 Hz OBD polling). Lag-aligning the WB halves the residual scatter in
+every regime (overall sd 0.223 → 0.122; the pre-alignment scatter was
+dominated by time-shifted closed-loop dither, which cancels once aligned):
+post-alignment agreement is −0.12 ± 0.12 AFR. See ECU-Link
+`DIAGNOSTIC_TOOLING.md` §21 and `tools/diagnostics/wb_align.py`. None of
+this affects the firmware findings — neither sensor feeds the AF-learning
+path, and the VE inversion never used AFR.
+
