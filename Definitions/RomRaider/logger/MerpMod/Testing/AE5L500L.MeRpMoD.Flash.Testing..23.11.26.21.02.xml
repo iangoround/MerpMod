@@ -47638,6 +47638,107 @@
             <conversion units="rawdata" expr="x" format="0.00" />
           </conversions>
         </ecuparam>
+        <ecuparam id="E2031" desc="AEM bridge wrapper invocations" name="MerpMod AEM Calls" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="2">0xFFB7A2</address>
+          </ecu>
+          <conversions>
+            <conversion units="count" expr="x" format="0" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2032" desc="OEM front A/F lambda after conversion" name="MerpMod AEM OEM Lambda" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="4">0xFFB7A4</address>
+          </ecu>
+          <conversions>
+            <conversion units="AFR" storagetype="float" expr="x*14.7" format="0.00" />
+            <conversion units="lambda" storagetype="float" expr="x" format="0.000" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2033" desc="AEM lambda received on HCAN channel 0" name="MerpMod AEM Lambda CH0" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="4">0xFFB7B8</address>
+          </ecu>
+          <conversions>
+            <conversion units="AFR" storagetype="float" expr="x*14.7" format="0.00" />
+            <conversion units="lambda" storagetype="float" expr="x" format="0.000" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2034" desc="AEM lambda received on HCAN channel 1" name="MerpMod AEM Lambda CH1" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="4">0xFFB7CC</address>
+          </ecu>
+          <conversions>
+            <conversion units="AFR" storagetype="float" expr="x*14.7" format="0.00" />
+            <conversion units="lambda" storagetype="float" expr="x" format="0.000" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2035" desc="Good AEM replies, HCAN channel 0" name="MerpMod AEM Replies CH0" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="2">0xFFB7AE</address>
+          </ecu>
+          <conversions>
+            <conversion units="count" expr="x" format="0" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2036" desc="AEM reply timeouts, HCAN channel 0" name="MerpMod AEM Timeouts CH0" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="2">0xFFB7B0</address>
+          </ecu>
+          <conversions>
+            <conversion units="count" expr="x" format="0" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2037" desc="Good AEM replies, HCAN channel 1" name="MerpMod AEM Replies CH1" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="2">0xFFB7C2</address>
+          </ecu>
+          <conversions>
+            <conversion units="count" expr="x" format="0" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2038" desc="AEM reply timeouts, HCAN channel 1" name="MerpMod AEM Timeouts CH1" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="2">0xFFB7C4</address>
+          </ecu>
+          <conversions>
+            <conversion units="count" expr="x" format="0" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2039" desc="Raw AEM lambda count, HCAN channel 0" name="MerpMod AEM Raw CH0" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="2">0xFFB7B4</address>
+          </ecu>
+          <conversions>
+            <conversion units="lambda" expr="x/32768" format="0.000" />
+            <conversion units="raw" expr="x" format="0" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2040" desc="Raw AEM lambda count, HCAN channel 1" name="MerpMod AEM Raw CH1" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="2">0xFFB7C8</address>
+          </ecu>
+          <conversions>
+            <conversion units="lambda" expr="x/32768" format="0.000" />
+            <conversion units="raw" expr="x" format="0" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2041" desc="Wrapper calls since last good AEM reply, HCAN channel 0" name="MerpMod AEM Age CH0" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="2">0xFFB7B6</address>
+          </ecu>
+          <conversions>
+            <conversion units="count" expr="x" format="0" />
+          </conversions>
+        </ecuparam>
+        <ecuparam id="E2042" desc="Wrapper calls since last good AEM reply, HCAN channel 1" name="MerpMod AEM Age CH1" target="1">
+          <ecu id="9D9B2CA631">
+            <address length="2">0xFFB7CA</address>
+          </ecu>
+          <conversions>
+            <conversion units="count" expr="x" format="0" />
+          </conversions>
+        </ecuparam>
       </ecuparams>
     </protocol>
   </protocols>
